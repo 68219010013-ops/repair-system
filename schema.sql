@@ -1,0 +1,32 @@
+DROP DATABASE IF EXISTS repair_db;
+CREATE DATABASE repair_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE repair_db;
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id CHAR(11) NOT NULL UNIQUE,
+  name VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL
+);
+CREATE TABLE rooms (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(10) NOT NULL UNIQUE,
+  name VARCHAR(50) NOT NULL
+);
+CREATE TABLE categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE
+);
+CREATE TABLE repairs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  room_id INT NOT NULL,
+  category_id INT NOT NULL,
+  urgency ENUM('normal','urgent') NOT NULL,
+  quantity TINYINT NOT NULL,
+  found_date DATE NOT NULL,
+  detail VARCHAR(300) NOT NULL,
+  photo VARCHAR(50) NOT NULL DEFAULT '',
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (room_id) REFERENCES rooms(id),
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+);
